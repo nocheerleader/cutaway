@@ -1,0 +1,16 @@
+.packages/
+.venv/
+__pycache__/
+library/
+output/
+*.log
+.env
+.env.*
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.m4v
+*.srt
+*.vtt

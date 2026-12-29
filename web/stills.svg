@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 496 178" fill="#ff773e" stroke="#24241e" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <clipPath id="frame"><path d="M0 0h146v132H0z"/></clipPath>
+    <g id="base">
+      <rect x="-5" y="-4" width="156" height="142" rx="3" fill="#21221f"/>
+      <rect x="-7" y="-7" width="156" height="142" rx="3" fill="#fffcf1"/>
+      <rect width="144" height="128" x="-1" y="-1" rx="1" fill="#bbd6d3"/>
+      <path d="M0 89h143v38H0" fill="#d2e2ce" stroke="none"/>
+      <path d="M0 89h143" stroke-width="1.2" stroke="#658381"/>
+    </g>
+    <g id="cat">
+      <path d="M-5 141Q-1 88 18 67l38 2q16 24 12 60z"/>
+      <path d="M8 50 10 14l20 15q11-4 22 0l19-13-3 36c14 44-71 45-60-2z"/>
+      <path d="m15 37 1-12 8 8m31 1 10-9-2 14" fill="#a63e21" stroke="none"/>
+      <path d="m31 29 5 11 2-12 5 12 1-12m-36 28 10 3-10 2m1 5 11-1-8 5M10 88l14 5-17 1m-1 6 13 5-16 1" fill="#362a23" stroke="none"/>
+      <path d="M40 83q12 7 17 35H27q8-31 13-35" fill="#fff3d6" stroke="none"/>
+      <path d="M46 62l6 .5-3 3z" fill="#24241e"/>
+      <path d="M49 66q-1 6-7 4m7-4q1 6 6 4M25 61 1 57m24 8L1 67m59-4 20-3m-20 7 18 4" fill="none" stroke-width="1.5"/>
+      <g fill="#fffdf5"><ellipse cx="36" cy="52" rx="10" ry="11"/><ellipse cx="58" cy="52" rx="9" ry="11"/></g>
+    </g>
+    <g id="eyes" fill="#222520" stroke="none"><ellipse cx="41" cy="55" rx="3.7" ry="5"/><ellipse cx="62" cy="55" rx="3.7" ry="5"/></g>
+    <g id="table">
+      <path d="M-3 108h128v10H-3" fill="#f8db94"/>
+      <path d="M-3 118h123v14H-3" fill="#b7764c"/>
+      <path d="M9 113h15m46 0h32m-78 12h12" stroke-width="1.3" stroke="#84572e"/>
+    </g>
+    <g id="mug">
+      <path d="M18 7C43-4 40 25 19 22l1-5c13 2 15-12 0-5z" fill="#fff9e6"/>
+      <path d="M0 2q-1 19 5 25c2 2 13 2 15 0q5-9 4-25z" fill="#fff9e6"/>
+      <ellipse cx="12" cy="2" rx="12" ry="2.2" fill="#5a402e"/>
+      <path d="M5 13q7 2 14 0" fill="none" stroke="#ee6836" stroke-width="3"/>
+    </g>
+    <g id="paw"><path d="M0 0q7-14 14-8 9-1 9 12Q15 9-1 5Z"/><path d="M13 5V1m5 4V2" stroke-width="1.3"/></g>
+  </defs>
+  <g transform="translate(18 27) rotate(-6 72 64)">
+    <use xlink:href="#base"/>
+    <g clip-path="url(#frame)">
+      <g transform="translate(1 2)"><use xlink:href="#cat"/><use xlink:href="#eyes"/></g>
+      <use xlink:href="#table"/><use xlink:href="#paw" x="35" y="103"/><use xlink:href="#mug" x="81" y="79"/>
+      <path d="M91 70c-7-11 8-10 1-21m9 19q-3-5 2-10" fill="none" stroke="#fffcdf"/>
+    </g>
+  </g>
+  <g transform="translate(177 19) rotate(2 72 64)">
+    <use xlink:href="#base"/>
+    <g clip-path="url(#frame)">
+      <use xlink:href="#cat"/><use xlink:href="#eyes" x="1" y="1"/>
+      <use xlink:href="#table"/>
+      <use xlink:href="#mug" transform="translate(104 80) rotate(6 12 15)"/>
+      <path d="M49 98q34-6 41-11 9-7 13 1c8 14-34 21-51 22"/>
+      <path d="M96 89q5-2 7 2m-9 2q4-1 6 2m-26-5 3 8 3-9" fill="#272620" stroke-width="1.3"/>
+      <path d="m82 80 12-5m-22 7 5-2m36-8 1-12m7 12 8-8" fill="none"/>
+    </g>
+  </g>
+  <g transform="translate(337 27) rotate(7 72 64)">
+    <use xlink:href="#base"/>
+    <g clip-path="url(#frame)">
+      <g transform="translate(-9 9) rotate(12 38 60)"><use xlink:href="#cat"/><use xlink:href="#eyes" y="2"/></g>
+      <use xlink:href="#table" x="-46"/>
+      <use xlink:href="#paw" x="43" y="103"/>
+      <use xlink:href="#mug" transform="translate(122 94) rotate(58)"/>
+      <path d="M121 83q-3-12-19-23m27 23-3-8m-14 10-6-8" fill="none"/>
+      <path d="M131 102q-6-10 0-9 4 2 0 9zm7-2q2-12 6-5" fill="#593728" stroke-width="1.2"/>
+      <path d="M16 17 12 6m-4 16-8-8m24 1 2-9" fill="none"/>
+    </g>
+  </g>
+</svg>

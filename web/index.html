@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Cutaway</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap flex">
+      <a class="logo" href="#library"><img src="/mark.svg" alt="" width="37" height="34">Cutaway</a>
+      <span class="grow"></span>
+      <div id="local"><i data-icon="laptop"></i> On this computer</div>
+      <nav id="nav" hidden>
+        <a href="#library" class="quiet"><i data-icon="library"></i>Library</a>
+        <a href="#new" class="button dark"><i data-icon="plus"></i>New page</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="home">
+      <div class="intro">
+        <h1>Read a <em>video.</em></h1>
+        <img src="/stills.svg" alt="Three frames of a cat knocking a mug off a table" width="440" height="169">
+      </div>
+      <form id="convert">
+        <div class="field">
+          <label class="link-input" id="link-input"><i data-icon="link"></i>
+            <input aria-label="YouTube link" id="url" type="text" inputmode="url" autocomplete="off" required placeholder="Paste a YouTube link">
+          </label>
+          <div id="files" hidden>
+            <label>Video <input type="file" id="video" accept=".mp4,.m4v,.mov,.webm,.mkv,.avi"></label>
+            <label>Captions <input type="file" id="captions" accept=".srt,.vtt"></label>
+          </div>
+          <button class="button primary" id="make" type="submit">Make page <i data-icon="arrow"></i></button>
+        </div>
+        <div class="form-extra">
+          <span id="hint">Use a public video with captions.</span>
+          <button id="switch" class="quiet" type="button">Use local files</button>
+        </div>
+      </form>
+      <div id="progress" role="status" hidden>
+        <div class="flex"><strong id="phase"></strong><span class="grow"></span><span id="pct"></span></div>
+        <progress id="bar" max="100"></progress>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+      <section id="library" aria-label="Saved pages">
+        <div class="flex shelf">
+          <h2>Library</h2><span class="counter" id="total" aria-live="polite"></span>
+          <span class="grow"></span>
+          <label class="search" id="search-wrap" hidden><i data-icon="search"></i><input id="search" aria-label="Search library" placeholder="Search library" type="search"></label>
+        </div>
+        <div id="pages"></div>
+        <dialog id="delete-dialog" aria-labelledby="delete-heading" aria-describedby="delete-title delete-description">
+          <h2 id="delete-heading">Delete from library?</h2>
+          <p id="delete-title"></p>
+          <p id="delete-description">This permanently deletes the transcript and stills from Cutaway. The original video and any HTML files you saved will stay where they are.</p>
+          <p class="error" id="delete-error" role="alert" hidden></p>
+          <div class="flex">
+            <button class="button outline" id="delete-cancel" autofocus>Cancel</button>
+            <button class="button" id="delete-confirm">Delete</button>
+          </div>
+        </dialog>
+      </section>
+    </section>
+    <section id="reader" hidden>
+      <div class="page-actions flex">
+        <a class="quiet back" href="#library"><i data-icon="left"></i> All pages</a>
+        <span class="grow"></span>
+        <button type="button" class="button outline" id="export"><i data-icon="download"></i><span>Save HTML</span></button>
+      </div>
+      <div id="heading"></div>
+      <section class="tools flex" aria-label="Picture settings">
+        <span class="tool-label"><i data-icon="picture"></i> Stills</span>
+        <div class="switches" role="group" aria-label="Number of stills">
+          <button data-level="0">None</button><button data-level="1">Fewer</button><button data-level="2">Balanced</button><button data-level="3">More</button>
+        </div>
+        <span class="grow"></span>
+        <button id="restore" class="quiet" hidden>Restore hidden</button>
+        <span id="count" aria-live="polite"></span>
+      </section>
+      <p class="error" id="read-error" role="alert" hidden></p>
+      <article id="story"></article>
+      <footer><a class="quiet back" href="#library"><i data-icon="left"></i> All pages</a>
+        <button class="quiet" id="top">Back to top ↑</button></footer>
+    </section>
+  </main>
+</body>
+</html>
