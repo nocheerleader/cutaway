@@ -5,9 +5,7 @@
   --line: #d8d7cb;
   --accent: #f66a3c;
   --red: #ba411f;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: "Segoe UI", system-ui, sans-serif;
-  --mono: "Cascadia Mono", Consolas, monospace;
+  --sans: "Inter", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
@@ -20,13 +18,13 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #217477; outline-offset: 4px }
 svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none }
 h1, h2, h3, p, figure { margin: 0 }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; letter-spacing: -.048em; overflow-wrap: anywhere }
+h1, h2, h3 { font-family: var(--sans); font-weight: 650; line-height: 1.12; letter-spacing: -.025em; overflow-wrap: anywhere }
 .wrap { width: min(100% - 112px, 1056px); margin-inline: auto }
 .flex, nav, .quiet, .button, .logo, #local, .meta, .meta > *, .tool-label, .switches, .search, .stamp, .form-extra { display: flex; align-items: center; gap: 9px }
 .grow { flex: 1 }
 .masthead { border-bottom: 1px solid var(--line) }
 .masthead .wrap { height: 84px }
-.logo { font: bold 32px/1 var(--serif); letter-spacing: -.07em }
+.logo { font: 700 28px/1 var(--sans); letter-spacing: -.03em }
 #local { color: var(--muted); font-size: 14px }
 #local svg { width: 18px }
 nav { gap: 28px }
@@ -38,8 +36,8 @@ nav { gap: 28px }
 .outline { box-shadow: 0 0 0 1px #c9c8bb inset }
 .outline:hover, .circle, .switches button:hover, .remove { background: #fffef9 }
 .intro { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 68px 0 36px }
-.intro h1 { font-size: clamp(66px, 6.55vw, 94px); letter-spacing: -.073em; line-height: 1.1 }
-.intro em { color: #d95129; padding-right: .09em; font-weight: 400 }
+.intro h1 { font-size: clamp(62px, 6.2vw, 88px); letter-spacing: -.035em; line-height: 1.08 }
+.intro em { color: #d95129; padding-right: .05em; font-style: italic }
 .intro img { flex: none; width: 42%; height: auto; transform: rotate(-2deg) }
 .field { background: #fffefb; box-shadow: 0 3px 0 #25241c; border: 1.8px solid var(--ink); padding: 9px; display: flex; gap: 14px; align-items: center; border-radius: 15px }
 .field:focus-within { box-shadow: 0 3px 0 #25241c, 0 0 0 4px #f9d7c7 }
@@ -63,7 +61,7 @@ progress { width: 100%; height: 10px; accent-color: var(--accent); margin-top: 1
 #library { margin: 75px 0 85px }
 .shelf { gap: 12px; padding-bottom: 19px; border-bottom: 1.5px solid var(--ink) }
 h2 { font-size: 39px }
-.counter, .duration, .stamp, .time, #pct { font-family: var(--mono); letter-spacing: -.025em }
+.counter, .duration, .stamp, .time, #pct { font-family: var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.01em }
 .counter { padding: 1px 8px; border-radius: 6px; background: #e9e7dc; color: #656356; font-size: 15px; margin-top: 5px }
 .search { font-size: 15px; width: 177px; padding: 7px 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 9px }
 .search input { width: 100%; min-width: 0; outline: none; color: var(--ink) }
@@ -84,7 +82,7 @@ h2 { font-size: 39px }
 .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s }
 .duration, .stamp { color: #fff; background: #14150fe0; font-size: 13px; line-height: 1.25; padding: 3px 6px; border-radius: 4px; position: absolute; bottom: 6px; right: 6px }
 .info { flex: 1; color: var(--muted); font-size: 15px; min-width: 0; overflow-wrap: anywhere }
-h3 { color: var(--ink); font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 9px; letter-spacing: -.035em }
+h3 { color: var(--ink); font-size: clamp(22px, 2.2vw, 28px); margin-bottom: 7px; letter-spacing: -.02em }
 .circle, .remove { border-radius: 50%; display: grid; place-items: center; transition: background-color .2s }
 .circle { width: 42px; height: 42px; border: 1px solid var(--line); background: none }
 .entry:hover .circle { background: var(--accent); border-color: var(--accent) }
@@ -92,20 +90,19 @@ h3 { color: var(--ink); font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 9px;
 .empty { color: var(--muted); padding: 24px 0 }
 .page-actions { margin: 35px 0 22px }
 .back { color: var(--muted) }
-#heading h1 { font-size: clamp(42px, 5.45vw, 74px); letter-spacing: -.061em; text-wrap: balance }
+#heading h1 { font-size: clamp(36px, 4.5vw, 60px); letter-spacing: -.03em; text-wrap: balance }
 .meta { color: var(--muted); flex-wrap: wrap; margin: 17px 0 35px; font-size: 15px; gap: 5px 14px }
 .meta > * { gap: 4px }
 .meta a { color: var(--ink); font-weight: 600 }
 .meta svg { width: 16px; height: 16px }
 .meta > * + *::before { content: "·"; margin-right: 10px; color: #96978e }
-.tools { border-block: 1px solid var(--line); padding: 16px 0; font-size: 14px; gap: 16px; flex-wrap: wrap }
+.tools { padding: 16px 0; font-size: 14px; gap: 16px; flex-wrap: wrap }
 .tool-label { font-weight: 600 }
 .switches { background: #edece3; border-radius: 9px; gap: 2px; padding: 3px }
 .switches button { padding: 7px 15px; border-radius: 7px; font-weight: 500; line-height: 1.35 }
 #count { color: var(--muted) }
 #restore { color: var(--red); font-size: inherit; text-decoration: underline; text-underline-offset: 3px }
 .moment { display: grid; grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); gap: 5.5%; padding-block: 44px; align-items: start }
-.moment + .moment { border-top: 1px solid var(--line) }
 figure { position: sticky; top: 36px }
 .still { display: block; position: relative; margin: auto; width: 100% }
 .still img { display: block; width: 100%; max-height: 72vh; object-fit: contain; border-radius: 9px; background: #e8e5da }
@@ -118,7 +115,7 @@ figure:hover .remove, .remove:focus-visible { opacity: 1 }
 .para + .para { margin-top: 24px }
 .time { display: inline-block; font-size: 15px; line-height: 1.25; color: var(--red); margin-bottom: 7px }
 a.time:hover { text-decoration: underline; text-underline-offset: 3px }
-.para p { font: clamp(21px, 1.85vw, 26px)/1.53 var(--serif); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: pretty }
+.para p { font: clamp(19px, 1.55vw, 22px)/1.6 var(--sans); letter-spacing: -.005em; overflow-wrap: anywhere; text-wrap: pretty }
 .moment.silent { display: block; margin-inline: auto }
 .silent figure { position: static; max-width: 610px; margin-inline: auto }
 .text-only .moment { display: block; max-width: 715px; margin: 0 auto }
