@@ -95,6 +95,14 @@ def select(frames, cues):
     return [(i, levels[i]) for i in chosen]
 
 
+def select_expression(indices):
+    # Balance the sum tree so long videos stay well under FFmpeg's parser depth limit.
+    if len(indices) == 1:
+        return f"eq(n,{indices[0]})"
+    mid = len(indices) // 2
+    return f"({select_expression(indices[:mid])}+{select_expression(indices[mid:])})"
+
+
 def extract(source, dest, meta, report):
     report("Looking for scene changes", 51)
     frames = samples(source, meta["duration"], report)
@@ -105,7 +113,7 @@ def extract(source, dest, meta, report):
     report("Saving the pictures", 89)
     # Use a filter file so a long video won't hit Windows' command-line limit.
     script = Path(source).parent / "frames.txt"
-    expression = "+".join(f"eq(n,{i})" for i, _ in picks)
+    expression = select_expression([i for i, _ in picks])
     script.write_text(SAMPLE + ",select='" + expression +
                       "',scale=w='min(1152,iw)':h='min(960,ih)':force_original_aspect_ratio=decrease,setsar=1",
                       encoding="ascii")

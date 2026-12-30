@@ -130,6 +130,21 @@ class SceneTests(unittest.TestCase):
             self.assertTrue(all((directory / f["file"]).stat().st_size for f in shown))
             self.assertEqual(meta["cues"], cues)
 
+    def test_many_frames_expression(self):
+        from imageio_ffmpeg import get_ffmpeg_exe
+        with TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            source = directory / "many.mp4"
+            subprocess.run([get_ffmpeg_exe(), "-loglevel", "error", "-f", "lavfi",
+                            "-i", "color=blue:s=64x36:d=50:r=3", "-c:v", "libx264",
+                            "-preset", "ultrafast", str(source)], check=True)
+            picks = [(i, 3) for i in range(150)]
+            meta = {"cues": [], "duration": 50}
+            with patch.object(frames, "select", return_value=picks):
+                frames.extract(source, directory, meta, lambda *args: None)
+            self.assertEqual(len(meta["frames"]), 150)
+            self.assertTrue((directory / "00150.jpg").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
