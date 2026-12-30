@@ -4,9 +4,9 @@ Cutaway turns one captioned video into a reading page. The transcript follows th
 
 ## Using Cutaway
 
-For a new copy, follow the [Windows setup](#windows-setup) first.
+For a new copy, follow the [Setup](#setup) steps first.
 
-1. Double-click [Start Cutaway.cmd](Start%20Cutaway.cmd). Keep the window open while using [the local app](http://127.0.0.1:8765/). If the app is running, the launcher reopens it.
+1. Start Cutaway (on Windows, double-click [Start Cutaway.cmd](Start%20Cutaway.cmd); on macOS or Linux, run `.venv/bin/python app.py`). Keep the terminal window open while using [the local app](http://127.0.0.1:8765/). If the app is already running, the launcher reopens it.
 2. Paste a public YouTube link and click **Make page**. Alternatively, choose **Use local files** and pair a video with its UTF-8 SRT or WebVTT captions. The [import code](app.py) does not change the original files.
 3. Start with **Balanced**. Try **Fewer**, **More** or **None**. Hover over a picture and click the × to hide it. **Restore hidden** brings the pictures back. For YouTube pages, click a picture or timestamp to watch from that second.
 4. **Save HTML** saves a self-contained copy with the current pictures. You can read it offline. The YouTube links still need the internet.
@@ -20,9 +20,11 @@ Cutaway creates a local folder called `library/` for captions, metadata and JPEG
 
 It can miss a quick expression or a subtle movement. It cannot tell which moment is the punchline. The [YouTube importer](youtube.py) favours English captions and can use automatic captions. It doesn't sign in, bypass access restrictions or transcribe audio. The [caption parser](captions.py) keeps the track's wording, including mistakes. A video without usable captions needs a separate subtitle file.
 
-## Windows setup
+## Setup
 
-Use Python 3.12 and Node 24 on PATH. From the project directory in PowerShell, run the following commands.
+Requires Python 3.12+ and Node.js on PATH (Node is used by `yt-dlp` for YouTube downloads).
+
+### Windows (PowerShell)
 
 ```powershell
 python -m venv .venv
@@ -31,6 +33,17 @@ python -m venv .venv
 & '.\Start Cutaway.cmd'
 ```
 
+### macOS and Linux
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest -v test_cutaway
+.venv/bin/python app.py
+```
+
 The [dependencies](requirements.txt) include the FFmpeg binary. [Tests](test_cutaway.py) generate a short silent clip locally and check frame choices, subtitle formats, link handling and library deletion.
 
-Inspired by [obra/Youtube2Webpage](https://github.com/obra/Youtube2Webpage). Try the same [19-second example video](https://www.youtube.com/watch?v=jNQXAC9IVRw) to see the different picture settings.
+## License
+
+[MIT](LICENSE). Inspired by [obra/Youtube2Webpage](https://github.com/obra/Youtube2Webpage). Try the same [19-second example video](https://www.youtube.com/watch?v=jNQXAC9IVRw) to see the different picture settings.
